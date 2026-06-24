@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbat TJ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora aurora1"></div>
+<div class="aurora aurora2"></div>
+<div class="aurora aurora3"></div>
+
+<div class="toast hidden" id="toast"></div>
+
+<div class="container">
+
+    <section class="hero">
+        <div class="hero-glass">
+            <div class="hero-badge">💈 iOS Glass Booking</div>
+            <h1>Navbat TJ</h1>
+            <p>Онлайн навбатгирӣ, оплата, чек ва чат бо усто</p>
+
+            <div class="hero-actions">
+                <button onclick="openAdmin()">Admin</button>
+                <button onclick="openUsto()">Usto</button>
+            </div>
+        </div>
+    </section>
+
+    <nav class="top-nav" id="topButtons">
+        <div class="brand-mini">
+            <div class="brand-icon">💈</div>
+            <div>
+                <b>Navbat TJ</b>
+                <small>Premium barbershop booking</small>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-admin" onclick="openAdmin()">⚙️ Admin</button>
+            <button class="nav-usto" onclick="openUsto()">✂️ Usto</button>
+            <button class="nav-theme" onclick="toggleTheme()">🌙</button>
+        </div>
+    </nav>
+
+    <section class="promo-panel" id="coolPanel">
+        <div class="promo-text">
+            <span>🔥 Акцияи имрӯз</span>
+            <h2>Навбат гир, вақтро сарфа кун</h2>
+            <p>Усто, хизмат, вақт, оплата ва чат — ҳама дар як ҷо.</p>
+        </div>
+
+        <div class="promo-price">
+            <small>аз</small>
+            <b>20с</b>
+        </div>
+    </section>
+
+    <div class="progress-box" id="progressBox">
+        <div class="progress-step active">1. Даромадан</div>
+        <div class="progress-step">2. Усто</div>
+        <div class="progress-step">3. Оплата</div>
+        <div class="progress-step">4. Тайёр</div>
+    </div>
+
+    <!-- CLIENT PHONE -->
+    <section class="card" id="stepPhone">
+        <div class="card-head">
+            <div>
+                <h2>1. Даромадан / Регистрация</h2>
+                <p>Рақами телефонро дохил кунед</p>
+            </div>
+            <div class="card-emoji">📱</div>
+        </div>
+
+        <div class="phone-box">
+            <span>+992</span>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="92 123 45 67"
+                autocomplete="off"
+                inputmode="numeric"
+                maxlength="11"
+                oninput="this.value = this.value.replace(/[^0-9\s]/g, '')"
+            >
+        </div>
+
+        <button class="main-btn" onclick="sendSms()">SMS гирифтан</button>
+        <button class="link-btn" onclick="forgotPasswordStart()">Паролро фаромӯш кардам</button>
+    </section>
+
+    <!-- SMS -->
+    <section class="card hidden" id="stepSms">
+        <div class="card-head">
+            <div>
+                <h2>2. SMS код</h2>
+                <p>Коди 4 рақамаро дохил кунед</p>
+            </div>
+            <div class="card-emoji">🔐</div>
+        </div>
+
+        <div class="sms-demo" id="smsInfo"></div>
+
+        <input type="number" id="smsCode" placeholder="Мисол: 1234">
+
+        <button class="main-btn" onclick="checkSms()">Тасдиқ кардан</button>
+        <button class="back-btn" onclick="backToPhone()">Бозгашт</button>
+    </section>
+
+    <!-- REGISTER PASSWORD -->
+    <section class="card hidden" id="stepRegisterPassword">
+        <div class="card-head">
+            <div>
+                <h2>3. Пароли нав монед</h2>
+                <p>Барои аккаунти нав парол созед</p>
+            </div>
+            <div class="card-emoji">🧩</div>
+        </div>
+
+        <input type="password" id="newPassword" placeholder="Парол">
+        <input type="password" id="newPassword2" placeholder="Паролро такрор кунед">
+
+        <button class="main-btn" onclick="registerAccount()">Аккаунт сохтан</button>
+        <button class="back-btn" onclick="backHome()">Бозгашт</button>
+    </section>
+
+    <!-- LOGIN PASSWORD -->
+    <section class="card hidden" id="stepLoginPassword">
+        <div class="card-head">
+            <div>
+                <h2>3. Паролро дохил кунед</h2>
+                <p>Бо аккаунти худ дароед</p>
+            </div>
+            <div class="card-emoji">🔑</div>
+        </div>
+
+        <input type="password" id="loginPassword" placeholder="Парол">
+
+        <button class="main-btn" onclick="loginAccount()">Даромадан</button>
+        <button class="link-btn" onclick="forgotPasswordStart()">Паролро фаромӯш кардам</button>
+        <button class="back-btn" onclick="backHome()">Бозгашт</button>
+    </section>
+
+    <!-- RESET PASSWORD -->
+    <section class="card hidden" id="stepResetPassword">
+        <div class="card-head">
+            <div>
+                <h2>Пароли нав гузоред</h2>
+                <p>Пароли худро аз нав созед</p>
+            </div>
+            <div class="card-emoji">♻️</div>
+        </div>
+
+        <input type="password" id="resetPassword" placeholder="Пароли нав">
+        <input type="password" id="resetPassword2" placeholder="Паролро такрор кунед">
+
+        <button class="main-btn" onclick="resetPassword()">Паролро иваз кардан</button>
+        <button class="back-btn" onclick="backHome()">Бозгашт</button>
+    </section>
+
+    <!-- NAME -->
+    <section class="card hidden" id="stepName">
+        <div class="card-head">
+            <div>
+                <h2>Номи шумо</h2>
+                <p>Номро барои навбат нависед</p>
+            </div>
+            <div class="card-emoji">👤</div>
+        </div>
+
+        <input type="text" id="userName" placeholder="Мисол: Али">
+
+        <button class="main-btn" onclick="saveName()">Давом додан</button>
+        <button class="back-btn" onclick="logoutUser()">Баромадан аз аккаунт</button>
+    </section>
+
+    <!-- CHOOSE USTO -->
+    <section class="card hidden" id="stepUsto">
+        <div class="card-head">
+            <div>
+                <h2>Усторо интихоб кунед</h2>
+                <p>Беҳтарин устоҳо аввал нишон дода мешаванд</p>
+            </div>
+            <div class="card-emoji">✂️</div>
+        </div>
+
+        <input type="text" id="searchUstoInput" placeholder="🔎 Ҷустуҷӯ аз рӯйи ном ё адрес..." oninput="showClientUstos()">
+
+        <h3 class="section-title">Устоҳои рейтинги хуб</h3>
+        <div class="services" id="clientUstoBox"></div>
+
+        <div id="lowRatingSection" class="low-rating-section hidden">
+            <h3>Рейтингашон аз 3 поён</h3>
+            <p>Ин устоҳо дар поён меоянд, чун рейтингашон паст аст.</p>
+            <div class="services" id="lowRatingUstoBox"></div>
+        </div>
+
+        <button class="back-btn" onclick="logoutUser()">Баромадан аз аккаунт</button>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="card hidden" id="stepService">
+        <div class="card-head">
+            <div>
+                <h2>Хизматро интихоб кунед</h2>
+                <p id="selectedUstoText"></p>
+            </div>
+            <div class="card-emoji">💇</div>
+        </div>
+
+        <div class="services" id="serviceBox"></div>
+
+        <button class="back-btn" onclick="backToUsto()">Бозгашт</button>
+    </section>
+
+    <!-- TIME -->
+    <section class="card hidden" id="stepTime">
+        <div class="card-head">
+            <div>
+                <h2>Вақтро интихоб кунед</h2>
+                <p>Вақти холиро интихоб кунед</p>
+            </div>
+            <div class="card-emoji">⏰</div>
+        </div>
+
+        <div class="selected-box">
+            <h3 id="selectedInfo"></h3>
+        </div>
+
+        <div class="times" id="timesBox"></div>
+
+        <button class="main-btn" onclick="bookNow()">Навбат гирифтан</button>
+        <button class="back-btn" onclick="backToService()">Бозгашт</button>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="card hidden" id="stepPayment">
+        <div class="card-head">
+            <div>
+                <h2>Оплата</h2>
+                <p id="paymentOrderInfo"></p>
+            </div>
+            <div class="card-emoji">💳</div>
+        </div>
+
+        <div class="selected-box">
+            <h3 id="paymentPriceInfo"></h3>
+            <p>Методи оплатаро интихоб кунед. Рақами Душанбе Сити ё Алифи ҳамин усто мебарояд.</p>
+        </div>
+
+        <div class="payment-methods">
+            <button id="btnDushanbeCity" onclick="selectPaymentMethod('dushanbeCity')">Душанбе Сити</button>
+            <button id="btnAlif" onclick="selectPaymentMethod('alif')">Алиф</button>
+        </div>
+
+        <div class="payment-info" id="paymentInfoBox">
+            <p>Аввал методи оплатаро интихоб кунед.</p>
+        </div>
+
+        <label class="file-label">
+            <span>📸 Чек ё скриншоти оплатаро гузоред</span>
+            <input type="file" id="paymentCheckInput" accept="image/*">
+        </label>
+
+        <button class="main-btn" onclick="confirmPayment()">Оплатаро фиристодан</button>
+        <button class="back-btn" onclick="backToTime()">Бозгашт</button>
+    </section>
+
+    <!-- CLIENT CHAT -->
+    <section class="card hidden" id="clientChatPanel">
+        <div class="card-head">
+            <div>
+                <h2 id="clientChatTitle">Чат бо усто</h2>
+                <p>Баъди оплата бо усто гап зада метавонед</p>
+            </div>
+            <div class="card-emoji">💬</div>
+        </div>
+
+        <div class="chat-box" id="clientChatMessages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="clientChatInput" placeholder="Паём нависед...">
+            <button onclick="sendClientMessage()">Фирист</button>
+        </div>
+
+        <button class="back-btn" onclick="backHome()">Ба аввал</button>
+    </section>
+
+    <!-- RESULT -->
+    <section class="result hidden" id="result"></section>
+
+    <!-- ADMIN LOGIN -->
+    <section class="card hidden" id="adminLogin">
+        <div class="admin-hero-card">
+            <div>
+                <span>iOS Glass</span>
+                <h2>Admin Panel</h2>
+                <p>Пароли demo: <b>admin123</b></p>
+            </div>
+            <div class="admin-icon">⚙️</div>
+        </div>
+
+        <input type="password" id="adminPassword" placeholder="Парол">
+
+        <button class="main-btn" onclick="loginAdmin()">Даромадан</button>
+        <button class="back-btn" onclick="backHome()">Бозгашт</button>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section class="card hidden dashboard-card admin-dashboard" id="adminPanel">
+        <div class="dashboard-header admin-header">
+            <div>
+                <span>⚙️ Liquid Glass Control</span>
+                <h2>Панели Admin</h2>
+                <p>Идоракунии устоҳо, заказҳо, users ва online</p>
+            </div>
+            <button onclick="backHome()">Баромадан</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat stat-blue">
+                <h3 id="registeredUsersCount">0</h3>
+                <p>Users</p>
+            </div>
+
+            <div class="stat stat-green">
+                <h3 id="onlineUsersCount">0</h3>
+                <p>Online</p>
+            </div>
+
+            <div class="stat stat-purple">
+                <h3 id="appVisitsCount">0</h3>
+                <p>Истифода</p>
+            </div>
+
+            <div class="stat stat-orange">
+                <h3 id="mastersCount">0</h3>
+                <p>Устоҳо</p>
+            </div>
+
+            <div class="stat stat-blue">
+                <h3 id="allOrdersCount">0</h3>
+                <p>Ҳама заказ</p>
+            </div>
+
+            <div class="stat stat-green">
+                <h3 id="activeOrdersCount">0</h3>
+                <p>Фаъол</p>
+            </div>
+
+            <div class="stat stat-red">
+                <h3 id="cancelOrdersCount">0</h3>
+                <p>Отмена</p>
+            </div>
+
+            <div class="stat stat-purple">
+                <h3 id="paidOrdersCount">0</h3>
+                <p>Оплата</p>
+            </div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Усто добавит / иваз кардан</h3>
+
+            <div class="admin-form">
+                <input type="hidden" id="editUstoId">
+                <input type="text" id="adminUstoName" placeholder="Номи усто">
+                <input type="text" id="adminUstoPhone" placeholder="Телефони усто">
+                <input type="text" id="adminUstoPassword" placeholder="Пароли усто">
+                <input type="text" id="adminUstoAddress" placeholder="Адреси усто">
+                <input type="text" id="adminUstoDushanbeCity" placeholder="Душанбе Сити усто">
+                <input type="text" id="adminUstoAlif" placeholder="Алиф усто">
+                <input type="number" step="0.1" min="0" max="5" id="adminUstoRating" placeholder="Рейтинг: 4.8">
+
+                <button class="main-btn" onclick="saveAdminUsto()">Нигоҳ доштан</button>
+                <button class="back-btn" onclick="clearAdminUstoForm()">Тоза кардан</button>
+            </div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Рӯйхати устоҳо</h3>
+            <div id="adminUstoList" class="master-list"></div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Ҳамаи заказҳо</h3>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Сана</th>
+                            <th>Усто</th>
+                            <th>Рейтинг</th>
+                            <th>Ном</th>
+                            <th>Телефон</th>
+                            <th>Хизмат</th>
+                            <th>Нарх</th>
+                            <th>Вақт</th>
+                            <th>Оплата</th>
+                            <th>Чек</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTable"></tbody>
+                </table>
+            </div>
+
+            <button class="cancel-btn" onclick="clearOrders()">Тоза кардани заказҳо</button>
+        </div>
+    </section>
+
+    <!-- USTO LOGIN -->
+    <section class="card hidden" id="ustoLogin">
+        <div class="usto-hero-card">
+            <div>
+                <span>✂️ Glass Worker</span>
+                <h2>Usto Panel</h2>
+                <p>Паролҳо: <b>usto1</b>, <b>usto2</b>, <b>usto3</b></p>
+            </div>
+            <div class="admin-icon">💈</div>
+        </div>
+
+        <input type="password" id="ustoPassword" placeholder="Пароли усто">
+
+        <button class="main-btn" onclick="loginUsto()">Даромадан</button>
+        <button class="back-btn" onclick="backHome()">Бозгашт</button>
+    </section>
+
+    <!-- USTO PANEL -->
+    <section class="card hidden dashboard-card usto-dashboard" id="ustoPanel">
+        <div class="dashboard-header usto-header">
+            <div>
+                <span>✂️ Barber Dashboard</span>
+                <h2 id="ustoTitle">Панели Usto</h2>
+                <p>Заказҳо, чекҳо, чат ва нархҳоро идора кунед</p>
+            </div>
+            <button onclick="backHome()">Баромадан</button>
+        </div>
+
+        <div class="rating-big" id="ustoRatingText">⭐ 0.0</div>
+
+        <div class="panel-block">
+            <h3>Маълумоти оплата</h3>
+            <input type="text" id="ustoDushanbeCityInput" placeholder="Душанбе Сити">
+            <input type="text" id="ustoAlifInput" placeholder="Алиф">
+            <input type="text" id="ustoAddressInput" placeholder="Адрес">
+            <button class="main-btn" onclick="saveUstoPaymentInfo()">Нигоҳ доштан</button>
+        </div>
+
+        <div class="panel-block">
+            <h3>Заказҳои имрӯз</h3>
+            <p class="warning-text">Агар усто заказро отмена кунад, рейтингаш 0.1 паст мешавад.</p>
+            <div id="ustoOrders"></div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Чекҳои оплата</h3>
+            <div id="ustoPaymentChecks"></div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Чат бо клиентҳо</h3>
+
+            <div class="usto-chat-layout">
+                <div class="chat-users" id="ustoChatUsers"></div>
+
+                <div class="chat-panel">
+                    <h3 id="ustoChatTitle">Чатро интихоб кунед</h3>
+                    <div class="chat-box" id="ustoChatMessages"></div>
+
+                    <div class="chat-input">
+                        <input type="text" id="ustoChatInput" placeholder="Ҷавоб нависед...">
+                        <button onclick="sendUstoMessage()">Фирист</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-block">
+            <h3>Иваз кардани вақти кор</h3>
+            <p>Мисол: 09:00, 10:00, 11:30</p>
+            <input type="text" id="workTimesInput">
+            <button class="main-btn" onclick="saveWorkTimes()">Вақтҳоро нигоҳ доштан</button>
+        </div>
+
+        <div class="panel-block">
+            <h3>Нархҳо ва хизматҳо</h3>
+            <div id="serviceEditBox"></div>
+
+            <button class="main-btn" onclick="addService()">+ Хизмат илова кардан</button>
+            <button class="main-btn" onclick="saveServices()">Нархҳоро нигоҳ доштан</button>
+        </div>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
