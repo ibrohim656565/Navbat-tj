@@ -8,19 +8,19 @@
 </head>
 <body>
 
-<div class="aurora aurora1"></div>
-<div class="aurora aurora2"></div>
-<div class="aurora aurora3"></div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
 
 <div class="toast hidden" id="toast"></div>
 
 <div class="container">
 
     <section class="hero">
-        <div class="hero-glass">
-            <div class="hero-badge">💈 iOS Glass Booking</div>
+        <div class="hero-inner">
+            <div class="hero-badge">💈 Navbat TJ • 2026 Update</div>
             <h1>Navbat TJ</h1>
-            <p>Онлайн навбатгирӣ, оплата, чек ва чат бо усто</p>
+            <p>Навбатгирӣ, оплата, чек ва чат бо усто дар як ҷо</p>
 
             <div class="hero-actions">
                 <button onclick="openAdmin()">Admin</button>
@@ -30,29 +30,29 @@
     </section>
 
     <nav class="top-nav" id="topButtons">
-        <div class="brand-mini">
+        <div class="brand">
             <div class="brand-icon">💈</div>
             <div>
                 <b>Navbat TJ</b>
-                <small>Premium barbershop booking</small>
+                <small>Premium booking app</small>
             </div>
         </div>
 
-        <div class="nav-buttons">
-            <button class="nav-admin" onclick="openAdmin()">⚙️ Admin</button>
-            <button class="nav-usto" onclick="openUsto()">✂️ Usto</button>
-            <button class="nav-theme" onclick="toggleTheme()">🌙</button>
+        <div class="nav-actions">
+            <button class="btn-dark" onclick="openAdmin()">⚙️ Admin</button>
+            <button class="btn-green" onclick="openUsto()">✂️ Usto</button>
+            <button class="btn-purple" onclick="toggleTheme()">🌙</button>
         </div>
     </nav>
 
-    <section class="promo-panel" id="coolPanel">
-        <div class="promo-text">
-            <span>🔥 Акцияи имрӯз</span>
-            <h2>Навбат гир, вақтро сарфа кун</h2>
-            <p>Усто, хизмат, вақт, оплата ва чат — ҳама дар як ҷо.</p>
+    <section class="promo" id="coolPanel">
+        <div>
+            <span>🔥 Имрӯз навшуда</span>
+            <h2>Бо як клик навбат гир</h2>
+            <p>Усто интихоб кун, хизмат гир, оплата кун, чек фирист ва бо усто чат кун.</p>
         </div>
 
-        <div class="promo-price">
+        <div class="promo-circle">
             <small>аз</small>
             <b>20с</b>
         </div>
@@ -72,7 +72,7 @@
                 <h2>1. Даромадан / Регистрация</h2>
                 <p>Рақами телефонро дохил кунед</p>
             </div>
-            <div class="card-emoji">📱</div>
+            <div class="card-icon">📱</div>
         </div>
 
         <div class="phone-box">
@@ -99,7 +99,7 @@
                 <h2>2. SMS код</h2>
                 <p>Коди 4 рақамаро дохил кунед</p>
             </div>
-            <div class="card-emoji">🔐</div>
+            <div class="card-icon">🔐</div>
         </div>
 
         <div class="sms-demo" id="smsInfo"></div>
@@ -117,7 +117,7 @@
                 <h2>3. Пароли нав монед</h2>
                 <p>Барои аккаунти нав парол созед</p>
             </div>
-            <div class="card-emoji">🧩</div>
+            <div class="card-icon">🧩</div>
         </div>
 
         <input type="password" id="newPassword" placeholder="Парол">
@@ -134,7 +134,7 @@
                 <h2>3. Паролро дохил кунед</h2>
                 <p>Бо аккаунти худ дароед</p>
             </div>
-            <div class="card-emoji">🔑</div>
+            <div class="card-icon">🔑</div>
         </div>
 
         <input type="password" id="loginPassword" placeholder="Парол">
@@ -151,7 +151,7 @@
                 <h2>Пароли нав гузоред</h2>
                 <p>Пароли худро аз нав созед</p>
             </div>
-            <div class="card-emoji">♻️</div>
+            <div class="card-icon">♻️</div>
         </div>
 
         <input type="password" id="resetPassword" placeholder="Пароли нав">
@@ -168,7 +168,7 @@
                 <h2>Номи шумо</h2>
                 <p>Номро барои навбат нависед</p>
             </div>
-            <div class="card-emoji">👤</div>
+            <div class="card-icon">👤</div>
         </div>
 
         <input type="text" id="userName" placeholder="Мисол: Али">
@@ -184,7 +184,7 @@
                 <h2>Усторо интихоб кунед</h2>
                 <p>Беҳтарин устоҳо аввал нишон дода мешаванд</p>
             </div>
-            <div class="card-emoji">✂️</div>
+            <div class="card-icon">✂️</div>
         </div>
 
         <input type="text" id="searchUstoInput" placeholder="🔎 Ҷустуҷӯ аз рӯйи ном ё адрес..." oninput="showClientUstos()">
@@ -208,7 +208,7 @@
                 <h2>Хизматро интихоб кунед</h2>
                 <p id="selectedUstoText"></p>
             </div>
-            <div class="card-emoji">💇</div>
+            <div class="card-icon">💇</div>
         </div>
 
         <div class="services" id="serviceBox"></div>
@@ -223,7 +223,7 @@
                 <h2>Вақтро интихоб кунед</h2>
                 <p>Вақти холиро интихоб кунед</p>
             </div>
-            <div class="card-emoji">⏰</div>
+            <div class="card-icon">⏰</div>
         </div>
 
         <div class="selected-box">
@@ -243,7 +243,7 @@
                 <h2>Оплата</h2>
                 <p id="paymentOrderInfo"></p>
             </div>
-            <div class="card-emoji">💳</div>
+            <div class="card-icon">💳</div>
         </div>
 
         <div class="selected-box">
@@ -276,7 +276,7 @@
                 <h2 id="clientChatTitle">Чат бо усто</h2>
                 <p>Баъди оплата бо усто гап зада метавонед</p>
             </div>
-            <div class="card-emoji">💬</div>
+            <div class="card-icon">💬</div>
         </div>
 
         <div class="chat-box" id="clientChatMessages"></div>
@@ -294,13 +294,13 @@
 
     <!-- ADMIN LOGIN -->
     <section class="card hidden" id="adminLogin">
-        <div class="admin-hero-card">
+        <div class="panel-login admin-login-box">
             <div>
                 <span>iOS Glass</span>
                 <h2>Admin Panel</h2>
                 <p>Пароли demo: <b>admin123</b></p>
             </div>
-            <div class="admin-icon">⚙️</div>
+            <div class="panel-login-icon">⚙️</div>
         </div>
 
         <input type="password" id="adminPassword" placeholder="Парол">
@@ -416,13 +416,13 @@
 
     <!-- USTO LOGIN -->
     <section class="card hidden" id="ustoLogin">
-        <div class="usto-hero-card">
+        <div class="panel-login usto-login-box">
             <div>
                 <span>✂️ Glass Worker</span>
                 <h2>Usto Panel</h2>
                 <p>Паролҳо: <b>usto1</b>, <b>usto2</b>, <b>usto3</b></p>
             </div>
-            <div class="admin-icon">💈</div>
+            <div class="panel-login-icon">💈</div>
         </div>
 
         <input type="password" id="ustoPassword" placeholder="Пароли усто">

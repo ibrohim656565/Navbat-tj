@@ -15,8 +15,6 @@
     --red: #ef4444;
     --dark: #0f172a;
     --muted: #64748b;
-    --glass: rgba(255, 255, 255, 0.16);
-    --glass-border: rgba(255, 255, 255, 0.28);
 }
 
 body {
@@ -39,21 +37,20 @@ body::before {
         linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
     background-size: 38px 38px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
     pointer-events: none;
     z-index: 0;
 }
 
-.aurora {
+.glow {
     position: fixed;
     border-radius: 50%;
     filter: blur(45px);
     opacity: 0.55;
     z-index: 0;
-    animation: auroraMove 8s infinite alternate ease-in-out;
+    animation: glowMove 8s infinite alternate ease-in-out;
 }
 
-.aurora1 {
+.glow1 {
     width: 260px;
     height: 260px;
     background: #0ea5e9;
@@ -61,7 +58,7 @@ body::before {
     left: -70px;
 }
 
-.aurora2 {
+.glow2 {
     width: 320px;
     height: 320px;
     background: #7c3aed;
@@ -70,7 +67,7 @@ body::before {
     animation-delay: 1s;
 }
 
-.aurora3 {
+.glow3 {
     width: 220px;
     height: 220px;
     background: #ec4899;
@@ -79,9 +76,14 @@ body::before {
     animation-delay: 2s;
 }
 
-@keyframes auroraMove {
-    from { transform: translateY(0) scale(1); }
-    to { transform: translateY(-38px) scale(1.08); }
+@keyframes glowMove {
+    from {
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        transform: translateY(-38px) scale(1.08);
+    }
 }
 
 .container {
@@ -96,7 +98,6 @@ body::before {
     display: none !important;
 }
 
-/* HERO */
 .hero {
     min-height: 300px;
     border-radius: 38px;
@@ -106,7 +107,7 @@ body::before {
     background:
         linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05)),
         radial-gradient(circle at 80% 15%, rgba(245,158,11,0.44), transparent 32%);
-    border: 1px solid var(--glass-border);
+    border: 1px solid rgba(255,255,255,0.28);
     box-shadow:
         0 35px 80px rgba(0,0,0,0.42),
         inset 0 1px 0 rgba(255,255,255,0.22);
@@ -134,7 +135,7 @@ body::before {
     opacity: 0.15;
 }
 
-.hero-glass {
+.hero-inner {
     width: 100%;
     min-height: 260px;
     border-radius: 30px;
@@ -184,7 +185,6 @@ body::before {
     width: 180px;
 }
 
-/* NAV */
 .top-nav {
     position: sticky;
     top: 12px;
@@ -204,7 +204,7 @@ body::before {
     backdrop-filter: blur(22px);
 }
 
-.brand-mini {
+.brand {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -223,44 +223,30 @@ body::before {
     box-shadow: 0 16px 34px rgba(245,158,11,0.38);
 }
 
-.brand-mini b {
+.brand b {
     display: block;
     font-size: 22px;
 }
 
-.brand-mini small {
+.brand small {
     display: block;
     margin-top: 3px;
     color: #dbeafe;
 }
 
-.nav-buttons {
+.nav-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.nav-buttons button {
+.nav-actions button {
     width: auto;
     min-width: 115px;
     margin: 0;
 }
 
-.nav-admin {
-    background: linear-gradient(135deg, #0f172a, #334155);
-}
-
-.nav-usto {
-    background: linear-gradient(135deg, #16a34a, #059669);
-}
-
-.nav-theme {
-    min-width: 58px !important;
-    background: linear-gradient(135deg, #7c3aed, #4c1d95);
-}
-
-/* PROMO */
-.promo-panel {
+.promo {
     min-height: 160px;
     display: flex;
     align-items: center;
@@ -279,7 +265,7 @@ body::before {
     position: relative;
 }
 
-.promo-panel::after {
+.promo::after {
     content: "💈";
     position: absolute;
     right: 140px;
@@ -288,7 +274,7 @@ body::before {
     opacity: 0.12;
 }
 
-.promo-text span {
+.promo span {
     display: inline-block;
     padding: 8px 14px;
     border-radius: 999px;
@@ -298,17 +284,17 @@ body::before {
     margin-bottom: 10px;
 }
 
-.promo-text h2 {
+.promo h2 {
     font-size: 32px;
     color: white;
 }
 
-.promo-text p {
+.promo p {
     margin-top: 6px;
     color: #dbeafe;
 }
 
-.promo-price {
+.promo-circle {
     min-width: 120px;
     height: 120px;
     border-radius: 50%;
@@ -320,8 +306,12 @@ body::before {
     animation: pricePulse 2.2s infinite ease-in-out;
 }
 
-.promo-price b {
+.promo-circle b {
     font-size: 36px;
+    color: white;
+}
+
+.promo-circle small {
     color: white;
 }
 
@@ -337,7 +327,6 @@ body::before {
     }
 }
 
-/* PROGRESS */
 .progress-box {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -378,10 +367,11 @@ body::before {
 }
 
 @keyframes shineMove {
-    to { transform: translateX(120%); }
+    to {
+        transform: translateX(120%);
+    }
 }
 
-/* CARDS */
 .card,
 .dashboard-card {
     padding: 28px;
@@ -433,7 +423,7 @@ body::before {
     margin-top: 8px;
 }
 
-.card-emoji {
+.card-icon {
     width: 58px;
     height: 58px;
     min-width: 58px;
@@ -446,7 +436,6 @@ body::before {
     box-shadow: 0 16px 28px rgba(15,23,42,0.08);
 }
 
-/* INPUTS */
 input {
     width: 100%;
     padding: 16px;
@@ -517,7 +506,6 @@ input:focus {
     box-shadow: inset 0 0 0 2px rgba(37,99,235,0.28) !important;
 }
 
-/* BUTTONS */
 button {
     width: 100%;
     position: relative;
@@ -573,7 +561,18 @@ button:hover {
     box-shadow: none;
 }
 
-/* SMS */
+.btn-dark {
+    background: linear-gradient(135deg, #0f172a, #334155);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, #16a34a, #059669);
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+}
+
 .sms-demo {
     margin: 16px 0;
     padding: 16px;
@@ -584,7 +583,6 @@ button:hover {
     font-weight: 700;
 }
 
-/* SERVICES */
 .services {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -675,7 +673,6 @@ button:hover {
     color: #b91c1c;
 }
 
-/* TIME */
 .selected-box {
     margin: 16px 0;
     padding: 18px;
@@ -710,7 +707,6 @@ button:hover {
     box-shadow: none;
 }
 
-/* PAYMENT */
 .payment-methods {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -762,7 +758,6 @@ button:hover {
     display: none;
 }
 
-/* RESULT */
 .result {
     padding: 26px;
     border-radius: 28px;
@@ -771,9 +766,7 @@ button:hover {
     box-shadow: 0 25px 55px rgba(0,0,0,0.20);
 }
 
-/* ADMIN / USTO SPECIAL */
-.admin-hero-card,
-.usto-hero-card {
+.panel-login {
     min-height: 150px;
     display: flex;
     justify-content: space-between;
@@ -783,20 +776,22 @@ button:hover {
     padding: 24px;
     border-radius: 30px;
     color: white;
-    background:
-        linear-gradient(135deg, rgba(37,99,235,0.92), rgba(124,58,237,0.78)),
-        radial-gradient(circle at 85% 10%, rgba(255,255,255,0.28), transparent 28%);
     box-shadow: 0 24px 50px rgba(37,99,235,0.25);
 }
 
-.usto-hero-card {
+.admin-login-box {
+    background:
+        linear-gradient(135deg, rgba(37,99,235,0.92), rgba(124,58,237,0.78)),
+        radial-gradient(circle at 85% 10%, rgba(255,255,255,0.28), transparent 28%);
+}
+
+.usto-login-box {
     background:
         linear-gradient(135deg, rgba(22,163,74,0.92), rgba(14,165,233,0.78)),
         radial-gradient(circle at 85% 10%, rgba(255,255,255,0.28), transparent 28%);
 }
 
-.admin-hero-card span,
-.usto-hero-card span {
+.panel-login span {
     display: inline-block;
     padding: 7px 12px;
     border-radius: 999px;
@@ -804,18 +799,16 @@ button:hover {
     margin-bottom: 8px;
 }
 
-.admin-hero-card h2,
-.usto-hero-card h2 {
+.panel-login h2 {
     color: white;
     font-size: 34px;
 }
 
-.admin-hero-card p,
-.usto-hero-card p {
+.panel-login p {
     color: #e0f2fe;
 }
 
-.admin-icon {
+.panel-login-icon {
     width: 72px;
     height: 72px;
     min-width: 72px;
@@ -901,7 +894,6 @@ button:hover {
     margin-bottom: 14px;
 }
 
-/* STATS */
 .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1028,7 +1020,6 @@ button:hover {
     color: #92400e !important;
 }
 
-/* CHAT */
 .usto-chat-layout {
     display: grid;
     grid-template-columns: 280px 1fr;
@@ -1118,7 +1109,6 @@ button:hover {
     margin: 0;
 }
 
-/* TABLE */
 .table-box {
     width: 100%;
     overflow-x: auto;
@@ -1171,7 +1161,6 @@ td {
     color: #64748b;
 }
 
-/* TOAST */
 .toast {
     position: fixed;
     top: 20px;
@@ -1185,7 +1174,6 @@ td {
     box-shadow: 0 18px 40px rgba(0,0,0,0.35);
 }
 
-/* DARK MODE */
 .dark-mode .card,
 .dark-mode .dashboard-card,
 .dark-mode .panel-block,
@@ -1231,7 +1219,6 @@ td {
     border-color: rgba(255,255,255,0.12);
 }
 
-/* MOBILE */
 @media (max-width: 760px) {
     body {
         padding: 8px 0;
@@ -1248,7 +1235,7 @@ td {
         padding: 14px;
     }
 
-    .hero-glass {
+    .hero-inner {
         min-height: 190px;
         border-radius: 24px;
     }
@@ -1281,7 +1268,7 @@ td {
         gap: 14px;
     }
 
-    .brand-mini {
+    .brand {
         width: 100%;
     }
 
@@ -1290,19 +1277,19 @@ td {
         height: 56px;
     }
 
-    .nav-buttons {
+    .nav-actions {
         width: 100%;
         flex-direction: column;
         gap: 10px;
     }
 
-    .nav-buttons button {
+    .nav-actions button {
         width: 100%;
         height: 50px;
         margin: 0;
     }
 
-    .promo-panel {
+    .promo {
         display: none;
     }
 
@@ -1317,7 +1304,7 @@ td {
     }
 
     .card {
-        padding: 28px 24px;
+        padding: 24px 18px;
         border-radius: 32px;
         margin-top: 14px;
     }
@@ -1327,31 +1314,62 @@ td {
     }
 
     .card h2 {
-        font-size: 28px;
+        font-size: 27px;
     }
 
-    .card-emoji {
+    .card-icon {
         width: 52px;
         height: 52px;
         min-width: 52px;
         font-size: 24px;
     }
 
+    /* PHONE VERSION: дигархел аз компьютер */
     .phone-box {
-        min-height: 62px;
-        border-radius: 22px;
+        position: relative;
+        display: block;
+        min-height: 104px;
+        padding: 13px;
+        border-radius: 30px;
+        background:
+            linear-gradient(135deg, rgba(37,99,235,0.20), rgba(124,58,237,0.12)),
+            rgba(255,255,255,0.92);
+        border: 1px solid rgba(255,255,255,0.70);
+        box-shadow:
+            0 22px 42px rgba(15,23,42,0.18),
+            inset 0 1px 0 rgba(255,255,255,0.9);
+        overflow: visible;
     }
 
     .phone-box span {
-        width: 88px;
-        min-width: 88px;
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        width: 78px;
+        min-width: 78px;
+        height: 42px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
         font-size: 16px;
+        z-index: 2;
+        box-shadow: 0 12px 22px rgba(37,99,235,0.28);
     }
 
     .phone-box input {
-        min-height: 62px;
-        padding: 0 18px !important;
+        width: 100%;
+        min-height: 74px;
+        padding: 22px 18px 0 100px !important;
+        border-radius: 24px !important;
+        background: rgba(255,255,255,0.96) !important;
         font-size: 16px;
+        box-shadow: 0 14px 24px rgba(15,23,42,0.10) !important;
+    }
+
+    .phone-box input:focus {
+        background: white !important;
+        box-shadow:
+            inset 0 0 0 2px rgba(37,99,235,0.25),
+            0 16px 28px rgba(37,99,235,0.12) !important;
     }
 
     button {
@@ -1386,8 +1404,7 @@ td {
         width: 100%;
     }
 
-    .admin-hero-card,
-    .usto-hero-card {
+    .panel-login {
         flex-direction: column;
         align-items: flex-start;
     }

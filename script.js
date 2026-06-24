@@ -1,3 +1,12 @@
+function loadData(key, fallback) {
+    try {
+        let data = JSON.parse(localStorage.getItem(key));
+        return data || fallback;
+    } catch (e) {
+        return fallback;
+    }
+}
+
 let adminCode = "admin123";
 
 let defaultServices = [
@@ -7,7 +16,7 @@ let defaultServices = [
     { name: "Мӯй + Риш", price: 55 }
 ];
 
-let ustos = JSON.parse(localStorage.getItem("ustos")) || [
+let defaultUstos = [
     {
         id: "usto1",
         name: "Усто 1",
@@ -49,8 +58,9 @@ let ustos = JSON.parse(localStorage.getItem("ustos")) || [
     }
 ];
 
-let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
-let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let ustos = loadData("ustos", defaultUstos);
+let accounts = loadData("accounts", []);
+let orders = loadData("orders", []);
 
 let generatedSmsCode = "";
 let userPhone = "";
@@ -181,13 +191,12 @@ function findAccount(phone) {
     });
 }
 
-/* APP STATS */
 function getStats() {
-    return JSON.parse(localStorage.getItem("appStats")) || {
+    return loadData("appStats", {
         visits: 0,
         devices: {},
         sessions: {}
-    };
+    });
 }
 
 function saveStats(stats) {
@@ -830,7 +839,6 @@ function bookNow() {
     updateUstoPanel();
 }
 
-/* PAYMENT */
 function showPaymentPage() {
     let order = orders[currentOrderIndex];
     let usto = findUsto(order.ustoId);
@@ -943,7 +951,6 @@ function confirmPayment() {
     reader.readAsDataURL(file);
 }
 
-/* CLIENT CHAT */
 function openClientChatFromResult() {
     currentClientChatOrderIndex = currentOrderIndex;
     hideAll();
@@ -1031,7 +1038,6 @@ function backToService() {
     document.getElementById("stepService").classList.remove("hidden");
 }
 
-/* ADMIN */
 function openAdmin() {
     hideAll();
     hideTopButtons();
@@ -1291,7 +1297,6 @@ function clearOrders() {
     notify("Заказҳо тоза шуданд!");
 }
 
-/* USTO */
 function openUsto() {
     hideAll();
     hideTopButtons();
